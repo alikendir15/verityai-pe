@@ -167,7 +167,8 @@ public sealed class AnaModel : INotifyPropertyChanged, IDisposable
     }
 
     // ---- Profiller ----
-    public IReadOnlyList<Profil> Profiller => [.. _profilYoneticisi.Profiller];
+    // Yönetici her değişiklikte yeni liste üretir; değişmediğinde arayüz listeyi yeniden kurmaz.
+    public IReadOnlyList<Profil> Profiller => _profilYoneticisi.Profiller;
     public Profil? SeciliProfil
     {
         get => _profilYoneticisi.Bul(_uygulama.SeciliProfil);
@@ -177,7 +178,7 @@ public sealed class AnaModel : INotifyPropertyChanged, IDisposable
             _uygulama = _uygulama with { SeciliProfil = value.Ad };
             Uygula(value.Ayarlar);
             KaydiErtele();
-            ProfilleriBildir();
+            Bildir("");
         }
     }
     public bool ProfilSecili => SeciliProfil is not null;
@@ -228,11 +229,9 @@ public sealed class AnaModel : INotifyPropertyChanged, IDisposable
         try { islem(); }
         catch (Exception h) when (h is IOException or UnauthorizedAccessException) { return "Dosyaya yazılamadı: " + h.Message; }
         KaydiErtele();
-        ProfilleriBildir();
+        Bildir("");
         return null;
     }
-
-    private void ProfilleriBildir() => Bildir("");
 
     // ---- Uygulama ayarları ----
     private void UygulamaDegistir(UygulamaAyarlari yeni, [CallerMemberName] string ad = "")
@@ -344,8 +343,8 @@ public sealed class AnaModel : INotifyPropertyChanged, IDisposable
     {
         _donanimDurumu = durum;
         DonanimIletisi = durum == KontrolDurumu.CihazYok && _cihaz is not null ? "Klavyeye uygulama ayarlardan kapatıldı." : ileti;
-        // Beklerken de üretim sürer: denetim geri geldiğinde ışık kaldığı yerden devam eder.
-        Performans.DonanimEtkin = durum is KontrolDurumu.Calisiyor or KontrolDurumu.Bekliyor;
+        // Beklerken kare üretilmez; KlavyeKontrol denetim geri gelince son kareyle sürdürür ve üretim yeniden başlar.
+        Performans.DonanimEtkin = durum == KontrolDurumu.Calisiyor;
         Bildir(nameof(DonanimIletisi));
         Bildir(nameof(DonanimCalisiyor));
     }
