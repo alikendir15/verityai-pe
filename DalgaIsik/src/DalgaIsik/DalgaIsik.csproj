@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <!-- 26100: LampArray.IsAvailable dahil Windows Dinamik Aydınlatma arayüzleri. En düşük sürüm Windows 10 1809'dur. -->
+    <TargetFramework>net8.0-windows10.0.26100.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.17763.0</SupportedOSPlatformVersion>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <AssemblyName>DalgaIsik</AssemblyName>
+    <RootNamespace>DalgaIsik</RootNamespace>
+    <AssemblyTitle>Dalga Işık</AssemblyTitle>
+    <ApplicationIcon>Varliklar\DalgaIsik.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <SatelliteResourceLanguages>tr</SatelliteResourceLanguages>
+    <!-- Arka planda çalışan uygulama için düşük bellek. -->
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <TieredPGO>false</TieredPGO>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Windows Forms yalnızca sistem tepsisi simgesi için kullanılır; ad çakışmaları önlenir. -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <Resource Include="Varliklar\DalgaIsik.ico" />
+    <Resource Include="Varliklar\Logo.png" />
+    <ProjectReference Include="..\DalgaIsik.Cekirdek\DalgaIsik.Cekirdek.csproj" />
+    <RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="5" />
+  </ItemGroup>
+</Project>

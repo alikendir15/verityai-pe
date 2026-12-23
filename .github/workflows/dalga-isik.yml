@@ -1,0 +1,58 @@
+name: Dalga Işık
+on:
+  push:
+    paths: ['DalgaIsik/**', '.github/workflows/dalga-isik.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+defaults:
+  run:
+    working-directory: DalgaIsik
+    shell: pwsh
+jobs:
+  test:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 8.0.x }
+      - run: dotnet build -c Release
+      - run: dotnet test test/DalgaIsik.Testler -c Release --no-build
+  paket:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with: { dotnet-version: 8.0.x }
+      - name: Tek dosyalık EXE
+        run: dotnet publish src/DalgaIsik -p:PublishProfile=TekDosya
+      - name: Duman testi (gerçek Windows; klavye donanımı yok)
+        run: |
+          $p = 'efekt','dalga','sayfa' | ForEach-Object {
+            Start-Process dagitim/uygulama/DalgaIsik.exe "--sinama sinama/$_ $_" -PassThru }
+          $p | ForEach-Object { $_.WaitForExit(120000) | Out-Null }
+          # Kaynak ölçümü, diğer süreçlerden etkilenmesin diye tek başına yapılır.
+          $o = Start-Process dagitim/uygulama/DalgaIsik.exe '--sinama sinama/olcum olcum' -PassThru
+          $o.WaitForExit(120000) | Out-Null
+          Get-Content sinama/*/sonuc.txt -Encoding utf8
+          foreach ($x in @($p) + $o) { if (-not $x.HasExited -or $x.ExitCode -ne 0) { throw 'Duman testi başarısız.' } }
+      - name: Kurulum paketi
+        run: |
+          if (-not (Test-Path 'C:\Program Files (x86)\NSIS\makensis.exe')) { choco install nsis -y --no-progress }
+          & 'C:\Program Files (x86)\NSIS\makensis.exe' /INPUTCHARSET UTF8 kurulum/DalgaIsik.nsi
+          if ($LASTEXITCODE) { throw 'Kurulum paketi oluşturulamadı.' }
+      - name: Kurulum ve kaldırma sınaması
+        run: |
+          $k = Get-Item dagitim/DalgaIsik-Kurulum-*.exe
+          $hedef = "$env:LOCALAPPDATA\Programs\DalgaIsik"
+          Start-Process $k '/S' -Wait
+          if (-not (Test-Path "$hedef\DalgaIsik.exe")) { throw 'Kurulum dosyayı yerleştirmedi.' }
+          Start-Process "$hedef\Kaldir.exe" "/S _?=$hedef" -Wait
+          if (Test-Path "$hedef\DalgaIsik.exe") { throw 'Kaldırma dosyayı silmedi.' }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: DalgaIsik-sinama, path: DalgaIsik/sinama/**/*.* }
+      - uses: actions/upload-artifact@v4
+        with: { name: DalgaIsik-kurulum, path: DalgaIsik/dagitim/DalgaIsik-Kurulum-*.exe }
+      - uses: actions/upload-artifact@v4
+        with: { name: DalgaIsik-tasinabilir, path: DalgaIsik/dagitim/uygulama/DalgaIsik.exe }

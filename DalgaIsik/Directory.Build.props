@@ -1,0 +1,16 @@
+<Project>
+  <PropertyGroup>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <Version>1.0.0</Version>
+    <Authors>Ali Kendir</Authors>
+    <Company>Ali Kendir</Company>
+    <Product>Dalga Işık</Product>
+    <Copyright>© 2026 Ali Kendir</Copyright>
+    <NeutralLanguage>tr-TR</NeutralLanguage>
+    <!-- Linux/macOS üzerinde de derlenebilsin (sürekli tümleştirme için). -->
+    <DebugType Condition="'$(Configuration)' == 'Release'">none</DebugType>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+  </PropertyGroup>
+</Project>

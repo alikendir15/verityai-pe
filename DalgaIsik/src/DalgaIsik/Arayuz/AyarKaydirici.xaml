@@ -1,0 +1,13 @@
+<UserControl x:Class="DalgaIsik.Arayuz.AyarKaydirici" x:Name="Kok"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <StackPanel Margin="0,0,0,12">
+    <DockPanel Margin="0,0,0,5">
+      <TextBlock DockPanel.Dock="Right" x:Name="DegerYazisi" FontWeight="SemiBold" Foreground="{StaticResource Vurgu}"/>
+      <TextBlock Text="{Binding Etiket, ElementName=Kok}"/>
+    </DockPanel>
+    <Slider Minimum="{Binding EnAz, ElementName=Kok}" Maximum="{Binding EnCok, ElementName=Kok}" Value="{Binding Deger, ElementName=Kok}"
+            SmallChange="{Binding Adim, ElementName=Kok}" TickFrequency="{Binding Adim, ElementName=Kok}" IsSnapToTickEnabled="True"
+            IsMoveToPointEnabled="True" AutomationProperties.Name="{Binding Etiket, ElementName=Kok}"/>
+  </StackPanel>
+</UserControl>

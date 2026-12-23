@@ -1,0 +1,117 @@
+using System.Diagnostics;
+using System.IO;
+using System.Text;
+using System.Windows;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using DalgaIsik.Arayuz;
+using DalgaIsik.Cekirdek.Modeller;
+using DalgaIsik.Sistem;
+
+namespace DalgaIsik;
+
+/// <summary>
+/// "--sinama klasör [efekt|dalga|sayfa|olcum]" ile çalışan duman testi: sayfaları açar, görüntülerini ve kaynak
+/// kullanımını kaydeder. Bölüm verilmezse tümü çalışır; bölümler ayrı süreçlerde eşzamanlı çalıştırılabilir.
+/// Kullanıcının ayarlarına dokunmaz. Gerçek klavye testi değildir.
+/// </summary>
+internal static class Sinama
+{
+    public static async Task CalistirAsync(App uygulama, string klasor, string? bolum)
+    {
+        var gunluk = new StringBuilder();
+        int kod = 1;
+        bool Var(string b) => bolum is null || bolum == b;
+        try
+        {
+            Directory.CreateDirectory(klasor);
+            string veri = Path.Combine(klasor, "veri");
+            if (Directory.Exists(veri)) Directory.Delete(veri, true);
+            uygulama.DispatcherUnhandledException += (_, e) => gunluk.AppendLine("HATA: " + e.Exception);
+
+            var model = new AnaModel(veri);
+            var pencere = new AnaPencere(model);
+            pencere.Baslat(tepside: false);
+            await Task.Delay(2500);
+            gunluk.AppendLine("Donanım: " + model.DonanimIletisi);
+            foreach (string y in model.Rapor?.Yontemler.Select(y => $"  {y.Yontem}: {y.Aciklama}") ?? []) gunluk.AppendLine(y);
+
+            foreach (EfektOgesi e in Var("efekt") ? model.Efektler : [])
+            {
+                model.SeciliEfekt = e;
+                await Task.Delay(1100);
+                Kaydet(pencere, Path.Combine(klasor, $"efekt-{(int)e.Tanim.Tur:00}.png"));
+            }
+
+            model.SeciliEfekt = model.Efektler.First(e => e.Tanim.Tur == EfektTuru.SabitIsik);
+            model.AktifRenk = Renk.Bayttan(18, 10, 40);
+            model.Sayfa = Sayfa.Dalga;
+            await Task.Delay(900);
+            foreach (DalgaTanimi d in Var("dalga") ? model.Dalgalar : [])
+            {
+                model.SeciliDalga = d;
+                model.Dongu.TusaBasildi(KlavyeDuzeni.AddanBul("A"));
+                model.Dongu.TusaBasildi(KlavyeDuzeni.AddanBul("Number Pad 5"));
+                await Task.Delay(170);
+                Kaydet(pencere, Path.Combine(klasor, $"dalga-{(int)d.Tur}.png"));
+                await Task.Delay(900);
+            }
+
+            foreach (Sayfa s in Var("sayfa") ? new[] { Sayfa.Profiller, Sayfa.Donanim, Sayfa.Ayarlar, Sayfa.Hakkinda } : [])
+            {
+                model.Sayfa = s;
+                await Task.Delay(600);
+                Kaydet(pencere, Path.Combine(klasor, $"sayfa-{s}.png"));
+            }
+
+            if (Var("olcum"))
+            {
+                // Kaynak kullanımı: görünür animasyon ve gizli pencere
+                model.Sayfa = Sayfa.Ana;
+                model.SeciliEfekt = model.Efektler.First(e => e.Tanim.Tur == EfektTuru.KuzeyIsiklari);
+                await Task.Delay(1000);
+                await Olc("Görünür animasyon");
+                pencere.Close(); // tepside çalışma açıkken yalnızca gizlenir
+                await Task.Delay(500);
+                await Olc("Tepside, klavyesiz");
+
+                // Pencere gizliyken gerçek bir giriş olayı üretilir (tek başına etkisiz olan sol Shift).
+                int solShift = KlavyeDuzeni.AddanBul("Left Shift");
+                Yerel.TusYolla(0x2A, basili: true);
+                await Task.Delay(60);
+                Yerel.TusYolla(0x2A, basili: false);
+                await Task.Delay(300);
+                gunluk.AppendLine($"Arka planda tuş algılama: {(pencere.SonBasilanTus == solShift ? "çalışıyor" : "ALGILANMADI")}");
+            }
+
+            async Task Olc(string ad)
+            {
+                using var p = Process.GetCurrentProcess();
+                TimeSpan once = p.TotalProcessorTime;
+                int kare = pencere.CizilenKare;
+                var sure = Stopwatch.StartNew();
+                await Task.Delay(4000);
+                p.Refresh();
+                double s = sure.Elapsed.TotalSeconds;
+                gunluk.AppendLine($"{ad}: işlemci %{(p.TotalProcessorTime - once).TotalSeconds / s / Environment.ProcessorCount * 100:0.00}, "
+                    + $"{(pencere.CizilenKare - kare) / s:0.0} kare/sn, bellek {p.PrivateMemorySize64 / 1048576} MB");
+            }
+
+            pencere.Kapat();
+            kod = gunluk.ToString().Contains("HATA") ? 1 : 0;
+        }
+        catch (Exception h) { gunluk.AppendLine("HATA: " + h); }
+        await File.WriteAllTextAsync(Path.Combine(klasor, "sonuc.txt"), gunluk.ToString());
+        uygulama.Shutdown(kod);
+    }
+
+    private static void Kaydet(Window p, string yol)
+    {
+        var kok = (FrameworkElement)p.Content;
+        var b = new RenderTargetBitmap((int)kok.ActualWidth, (int)kok.ActualHeight, 96, 96, PixelFormats.Pbgra32);
+        b.Render(kok);
+        var k = new PngBitmapEncoder { Frames = { BitmapFrame.Create(b) } };
+        using FileStream f = File.Create(yol);
+        k.Save(f);
+    }
+}
