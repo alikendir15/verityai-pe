@@ -129,19 +129,47 @@
 
   <!-- Kaydırıcı -->
   <Style x:Key="GorunmezTekrar" TargetType="RepeatButton"><Setter Property="Focusable" Value="False"/><Setter Property="Template"><Setter.Value>
-    <ControlTemplate TargetType="RepeatButton"><Border Background="Transparent"><Border Height="5" CornerRadius="2.5" Background="{TemplateBinding Background}"/></Border></ControlTemplate></Setter.Value></Setter></Style>
+    <ControlTemplate TargetType="RepeatButton"><Border Background="Transparent"><Border Height="8" CornerRadius="4" Background="{TemplateBinding Background}"/></Border></ControlTemplate></Setter.Value></Setter></Style>
   <Style TargetType="Slider">
     <Setter Property="Cursor" Value="Hand"/><Setter Property="FocusVisualStyle" Value="{x:Null}"/>
     <Setter Property="Template"><Setter.Value>
       <ControlTemplate TargetType="Slider">
-        <Grid Height="20">
+        <Grid Height="26">
           <Track x:Name="PART_Track">
             <Track.DecreaseRepeatButton><RepeatButton Style="{StaticResource GorunmezTekrar}" Command="Slider.DecreaseLarge" Background="{StaticResource VurguGecis}" Margin="0,0,-4,0"/></Track.DecreaseRepeatButton>
             <Track.IncreaseRepeatButton><RepeatButton Style="{StaticResource GorunmezTekrar}" Command="Slider.IncreaseLarge" Background="{StaticResource YuzeyUst}" Margin="-4,0,0,0"/></Track.IncreaseRepeatButton>
-            <Track.Thumb><Thumb><Thumb.Template><ControlTemplate TargetType="Thumb"><Ellipse x:Name="E" Width="16" Height="16" Fill="White" Stroke="{StaticResource Vurgu}" StrokeThickness="3"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+            <Track.Thumb><Thumb><Thumb.Template><ControlTemplate TargetType="Thumb"><Ellipse x:Name="E" Width="22" Height="22" Fill="White" Stroke="{StaticResource Vurgu}" StrokeThickness="3"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
           </Track>
         </Grid>
         <ControlTemplate.Triggers><Trigger Property="IsKeyboardFocused" Value="True"><Setter Property="Opacity" Value="0.85"/></Trigger></ControlTemplate.Triggers>
+      </ControlTemplate>
+    </Setter.Value></Setter>
+  </Style>
+
+  <!-- Açılır bölüm -->
+  <Style TargetType="Expander">
+    <Setter Property="Foreground" Value="{StaticResource Yazi}"/><Setter Property="Focusable" Value="False"/>
+    <Setter Property="Template"><Setter.Value>
+      <ControlTemplate TargetType="Expander">
+        <StackPanel>
+          <ToggleButton IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}}" Foreground="{TemplateBinding Foreground}" Content="{TemplateBinding Header}" Cursor="Hand" FocusVisualStyle="{x:Null}">
+            <ToggleButton.Template><ControlTemplate TargetType="ToggleButton">
+              <Border x:Name="Z" Background="{StaticResource Yuzey}" CornerRadius="9" Padding="12,9" BorderThickness="1" BorderBrush="Transparent">
+                <DockPanel><Path DockPanel.Dock="Right" Data="M0,0 L5,5 L10,0" Stroke="{StaticResource Vurgu}" StrokeThickness="2" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5"><Path.RenderTransform><RotateTransform x:Name="D"/></Path.RenderTransform></Path><ContentPresenter/></DockPanel>
+              </Border>
+              <ControlTemplate.Triggers>
+                <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Z" Property="Background" Value="{StaticResource YuzeyUst}"/></Trigger>
+                <Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="Z" Property="BorderBrush" Value="{StaticResource Vurgu}"/></Trigger>
+                <Trigger Property="IsChecked" Value="True">
+                  <Trigger.EnterActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="D" Storyboard.TargetProperty="Angle" To="180" Duration="0:0:0.15"/></Storyboard></BeginStoryboard></Trigger.EnterActions>
+                  <Trigger.ExitActions><BeginStoryboard><Storyboard><DoubleAnimation Storyboard.TargetName="D" Storyboard.TargetProperty="Angle" To="0" Duration="0:0:0.15"/></Storyboard></BeginStoryboard></Trigger.ExitActions>
+                </Trigger>
+              </ControlTemplate.Triggers>
+            </ControlTemplate></ToggleButton.Template>
+          </ToggleButton>
+          <ContentPresenter x:Name="I" Visibility="Collapsed"/>
+        </StackPanel>
+        <ControlTemplate.Triggers><Trigger Property="IsExpanded" Value="True"><Setter TargetName="I" Property="Visibility" Value="Visible"/></Trigger></ControlTemplate.Triggers>
       </ControlTemplate>
     </Setter.Value></Setter>
   </Style>

@@ -74,7 +74,7 @@ public sealed class OpenRgbBaglantisi : IDisposable
             Yolla(0, SurumPaketi, surum);
             try { _surum = Math.Min(4, BinaryPrimitives.ReadUInt32LittleEndian(Al(SurumPaketi))); }
             catch (SocketException h) when (h.SocketErrorCode == SocketError.TimedOut) { _surum = 0; } // çok eski sunucu
-            Yolla(0, AdPaketi, Encoding.UTF8.GetBytes("Dalga Isik\0"));
+            Yolla(0, AdPaketi, Encoding.UTF8.GetBytes("Dalgora\0"));
         }
         catch (AggregateException h) when (h.InnerException is SocketException s) { _soket.Dispose(); throw s; }
         catch { _soket.Dispose(); throw; }

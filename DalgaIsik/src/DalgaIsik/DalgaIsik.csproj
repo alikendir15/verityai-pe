@@ -8,9 +8,9 @@
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <AssemblyName>DalgaIsik</AssemblyName>
+    <AssemblyName>Dalgora</AssemblyName>
     <RootNamespace>DalgaIsik</RootNamespace>
-    <AssemblyTitle>Dalga Işık</AssemblyTitle>
+    <AssemblyTitle>Dalgora</AssemblyTitle>
     <ApplicationIcon>Varliklar\DalgaIsik.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <SatelliteResourceLanguages>tr</SatelliteResourceLanguages>

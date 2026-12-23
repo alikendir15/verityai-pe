@@ -5,7 +5,7 @@ namespace DalgaIsik.Sistem;
 /// <summary>Windows ile birlikte başlatma kaydı. Yalnızca kullanıcı seçeneği açtığında, yalnızca o kullanıcı için yazılır.</summary>
 internal static class BaslangicKaydi
 {
-    private const string Yol = @"Software\Microsoft\Windows\CurrentVersion\Run", Ad = "DalgaIsik";
+    private const string Yol = @"Software\Microsoft\Windows\CurrentVersion\Run", Ad = "DalgaIsik"; // ilk sürümdeki kayıtla uyumlu
 
     public static bool Acik
     {

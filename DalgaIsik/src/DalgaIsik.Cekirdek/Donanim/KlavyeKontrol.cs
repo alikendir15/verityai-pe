@@ -27,7 +27,7 @@ public sealed class KlavyeKontrol : IDisposable
 
     public KlavyeKontrol()
     {
-        _is = new Thread(Dongu) { IsBackground = true, Name = "Dalga Işık donanım", Priority = ThreadPriority.BelowNormal };
+        _is = new Thread(Dongu) { IsBackground = true, Name = "Dalgora donanım", Priority = ThreadPriority.BelowNormal };
         _is.Start();
     }
 

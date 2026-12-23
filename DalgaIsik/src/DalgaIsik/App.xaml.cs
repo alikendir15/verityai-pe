@@ -48,7 +48,7 @@ public partial class App : Application
         }
         catch (Exception h) when (h is IOException or UnauthorizedAccessException)
         {
-            IletiPenceresi.Bilgi(null, "Dalga Işık başlatılamadı", "Ayar klasörüne erişilemedi: " + h.Message);
+            IletiPenceresi.Bilgi(null, "Dalgora başlatılamadı", "Ayar klasörüne erişilemedi: " + h.Message);
             Shutdown();
             return;
         }

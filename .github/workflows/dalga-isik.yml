@@ -1,4 +1,4 @@
-name: Dalga Işık
+name: Dalgora
 on:
   push:
     paths: ['DalgaIsik/**', '.github/workflows/dalga-isik.yml']
@@ -29,10 +29,10 @@ jobs:
       - name: Duman testi (gerçek Windows; klavye donanımı yok)
         run: |
           $p = 'efekt','dalga','sayfa' | ForEach-Object {
-            Start-Process dagitim/uygulama/DalgaIsik.exe "--sinama sinama/$_ $_" -PassThru }
+            Start-Process dagitim/uygulama/Dalgora.exe "--sinama sinama/$_ $_" -PassThru }
           $p | ForEach-Object { $_.WaitForExit(120000) | Out-Null }
           # Kaynak ölçümü, diğer süreçlerden etkilenmesin diye tek başına yapılır.
-          $o = Start-Process dagitim/uygulama/DalgaIsik.exe '--sinama sinama/olcum olcum' -PassThru
+          $o = Start-Process dagitim/uygulama/Dalgora.exe '--sinama sinama/olcum olcum' -PassThru
           $o.WaitForExit(120000) | Out-Null
           Get-Content sinama/*/sonuc.txt -Encoding utf8
           foreach ($x in @($p) + $o) { if (-not $x.HasExited -or $x.ExitCode -ne 0) { throw 'Duman testi başarısız.' } }
@@ -43,16 +43,16 @@ jobs:
           if ($LASTEXITCODE) { throw 'Kurulum paketi oluşturulamadı.' }
       - name: Kurulum ve kaldırma sınaması
         run: |
-          $k = Get-Item dagitim/DalgaIsik-Kurulum-*.exe
-          $hedef = "$env:LOCALAPPDATA\Programs\DalgaIsik"
+          $k = Get-Item dagitim/Dalgora-Kurulum-*.exe
+          $hedef = "$env:LOCALAPPDATA\Programs\Dalgora"
           Start-Process $k '/S' -Wait
-          if (-not (Test-Path "$hedef\DalgaIsik.exe")) { throw 'Kurulum dosyayı yerleştirmedi.' }
+          if (-not (Test-Path "$hedef\Dalgora.exe")) { throw 'Kurulum dosyayı yerleştirmedi.' }
           Start-Process "$hedef\Kaldir.exe" "/S _?=$hedef" -Wait
-          if (Test-Path "$hedef\DalgaIsik.exe") { throw 'Kaldırma dosyayı silmedi.' }
+          if (Test-Path "$hedef\Dalgora.exe") { throw 'Kaldırma dosyayı silmedi.' }
       - uses: actions/upload-artifact@v4
         if: always()
-        with: { name: DalgaIsik-sinama, path: DalgaIsik/sinama/**/*.* }
+        with: { name: Dalgora-sinama, path: DalgaIsik/sinama/**/*.* }
       - uses: actions/upload-artifact@v4
-        with: { name: DalgaIsik-kurulum, path: DalgaIsik/dagitim/DalgaIsik-Kurulum-*.exe }
+        with: { name: Dalgora-kurulum, path: DalgaIsik/dagitim/Dalgora-Kurulum-*.exe }
       - uses: actions/upload-artifact@v4
-        with: { name: DalgaIsik-tasinabilir, path: DalgaIsik/dagitim/uygulama/DalgaIsik.exe }
+        with: { name: Dalgora-tasinabilir, path: DalgaIsik/dagitim/uygulama/Dalgora.exe }

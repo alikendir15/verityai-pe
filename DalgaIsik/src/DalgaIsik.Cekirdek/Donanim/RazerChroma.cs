@@ -65,7 +65,7 @@ public sealed class RazerChromaCihazi : IAydinlatmaCihazi
         {
             var bilgi = new
             {
-                title = "Dalga Isik",
+                title = "Dalgora",
                 description = "Klavye aydinlatma",
                 author = new { name = "Ali Kendir", contact = "yerel" },
                 device_supported = new[] { "keyboard" },

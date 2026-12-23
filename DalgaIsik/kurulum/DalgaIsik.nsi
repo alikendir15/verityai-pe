@@ -1,31 +1,44 @@
-; Dalga Işık kurulumu. Derlemek için: makensis -INPUTCHARSET UTF8 kurulum/DalgaIsik.nsi
+; Dalgora kurulumu. Derlemek için: makensis -INPUTCHARSET UTF8 kurulum/DalgaIsik.nsi
 Unicode true
 !include MUI2.nsh
 !include FileFunc.nsh
 
-!define SURUM "1.0.0"
+!define SURUM "1.1.0"
 !define KALDIR "Software\Microsoft\Windows\CurrentVersion\Uninstall\DalgaIsik"
 
-Name "Dalga Işık"
-OutFile "..\dagitim\DalgaIsik-Kurulum-${SURUM}.exe"
-InstallDir "$LOCALAPPDATA\Programs\DalgaIsik"
+Name "Dalgora"
+BrandingText "Dalgora ${SURUM}"
+OutFile "..\dagitim\Dalgora-Kurulum-${SURUM}.exe"
+InstallDir "$LOCALAPPDATA\Programs\Dalgora"
 InstallDirRegKey HKCU "${KALDIR}" "InstallLocation"
 ; Yalnızca bu kullanıcı için kurulur; yönetici izni istenmez.
 RequestExecutionLevel user
 SetCompressor /SOLID lzma
 ManifestDPIAware true
 VIProductVersion "${SURUM}.0"
-VIAddVersionKey "ProductName" "Dalga Işık"
+VIAddVersionKey "ProductName" "Dalgora"
 VIAddVersionKey "CompanyName" "Ali Kendir"
-VIAddVersionKey "FileDescription" "Dalga Işık Kurulumu"
+VIAddVersionKey "FileDescription" "Dalgora Kurulumu"
 VIAddVersionKey "FileVersion" "${SURUM}"
 VIAddVersionKey "LegalCopyright" "© 2026 Ali Kendir"
 
 !define MUI_ICON "..\src\DalgaIsik\Varliklar\DalgaIsik.ico"
 !define MUI_UNICON "..\src\DalgaIsik\Varliklar\DalgaIsik.ico"
 !define MUI_ABORTWARNING
-!define MUI_FINISHPAGE_RUN "$INSTDIR\DalgaIsik.exe"
+!define MUI_WELCOMEFINISHPAGE_BITMAP "yan.bmp"
+!define MUI_UNWELCOMEFINISHPAGE_BITMAP "yan.bmp"
+!define MUI_HEADERIMAGE
+!define MUI_HEADERIMAGE_RIGHT
+!define MUI_HEADERIMAGE_BITMAP "ust.bmp"
+!define MUI_WELCOMEPAGE_TITLE "Dalgora'ya hoş geldiniz"
+!define MUI_WELCOMEPAGE_TEXT "Bu sihirbaz Dalgora'yı bilgisayarınıza kuracak.$\r$\n$\r$\nKurulum bir dakikadan kısa sürer ve yönetici izni gerektirmez.$\r$\n$\r$\nDevam etmek için İleri'ye tıklayın."
+!define MUI_COMPONENTSPAGE_SMALLDESC
+!define MUI_FINISHPAGE_TITLE "Kurulum tamamlandı"
+!define MUI_FINISHPAGE_TEXT "Dalgora kullanıma hazır."
+!define MUI_FINISHPAGE_RUN_TEXT "Dalgora'yı şimdi aç"
+!define MUI_FINISHPAGE_RUN "$INSTDIR\Dalgora.exe"
 !insertmacro MUI_PAGE_WELCOME
+!insertmacro MUI_PAGE_COMPONENTS
 !insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
 !insertmacro MUI_PAGE_FINISH
@@ -34,34 +47,44 @@ VIAddVersionKey "LegalCopyright" "© 2026 Ali Kendir"
 !insertmacro MUI_LANGUAGE "Turkish"
 
 ; Uygulama açıkken dosyası yazılamaz; zorla kapatmak yerine kullanıcıdan kapatması istenir.
-!macro ACIKMI
-  yeniden:
-  IfFileExists "$INSTDIR\DalgaIsik.exe" 0 tamam
+!macro ACIKMI DOSYA
+  !define N ${__LINE__}
+  yeniden_${N}:
+  IfFileExists "$INSTDIR\${DOSYA}" 0 tamam_${N}
   ClearErrors
-  FileOpen $0 "$INSTDIR\DalgaIsik.exe" a
-  IfErrors 0 kapat
-    MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "Dalga Işık şu an açık.$\r$\n$\r$\nSistem tepsisindeki simgeye sağ tıklayıp Çıkış'ı seçin, ardından yeniden deneyin." /SD IDCANCEL IDRETRY yeniden
+  FileOpen $0 "$INSTDIR\${DOSYA}" a
+  IfErrors 0 kapat_${N}
+    MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "Uygulama şu an açık.$\r$\n$\r$\nSistem tepsisindeki simgeye sağ tıklayıp Çıkış'ı seçin, ardından yeniden deneyin." /SD IDCANCEL IDRETRY yeniden_${N}
     SetErrorLevel 2
     Abort
-  kapat:
+  kapat_${N}:
   FileClose $0
-  tamam:
+  tamam_${N}:
+  !undef N
 !macroend
 
-Section
-  !insertmacro ACIKMI
+Section "Dalgora (gerekli)" SecUygulama
+  SectionIn RO
+  !insertmacro ACIKMI "Dalgora.exe"
+  ; 1.0.0 sürümü "Dalga Işık" adıyla kuruluyordu; aynı klasörde yenisiyle değiştirilir, profiller korunur.
+  !insertmacro ACIKMI "DalgaIsik.exe"
+  Delete "$INSTDIR\DalgaIsik.exe"
+  Delete "$SMPROGRAMS\Dalga Işık.lnk"
+  ReadRegStr $0 HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "DalgaIsik"
+  StrCmp $0 "" +2
+    WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "DalgaIsik" '"$INSTDIR\Dalgora.exe" --tepsi'
   SetOutPath "$INSTDIR"
-  File "..\dagitim\uygulama\DalgaIsik.exe"
+  File "..\dagitim\uygulama\Dalgora.exe"
   File "..\README.md"
   SetOutPath "$INSTDIR\ArkaPlanIzni"
   File /r "arka-plan-izni\*.*"
   SetOutPath "$INSTDIR"
   WriteUninstaller "$INSTDIR\Kaldir.exe"
-  CreateShortCut "$SMPROGRAMS\Dalga Işık.lnk" "$INSTDIR\DalgaIsik.exe"
-  WriteRegStr HKCU "${KALDIR}" "DisplayName" "Dalga Işık"
+  CreateShortCut "$SMPROGRAMS\Dalgora.lnk" "$INSTDIR\Dalgora.exe"
+  WriteRegStr HKCU "${KALDIR}" "DisplayName" "Dalgora"
   WriteRegStr HKCU "${KALDIR}" "DisplayVersion" "${SURUM}"
   WriteRegStr HKCU "${KALDIR}" "Publisher" "Ali Kendir"
-  WriteRegStr HKCU "${KALDIR}" "DisplayIcon" "$INSTDIR\DalgaIsik.exe"
+  WriteRegStr HKCU "${KALDIR}" "DisplayIcon" "$INSTDIR\Dalgora.exe"
   WriteRegStr HKCU "${KALDIR}" "InstallLocation" "$INSTDIR"
   WriteRegStr HKCU "${KALDIR}" "UninstallString" '"$INSTDIR\Kaldir.exe"'
   WriteRegDWORD HKCU "${KALDIR}" "NoModify" 1
@@ -70,18 +93,34 @@ Section
   WriteRegDWORD HKCU "${KALDIR}" "EstimatedSize" $0
 SectionEnd
 
+Section "Masaüstü kısayolu" SecMasaustu
+  CreateShortCut "$DESKTOP\Dalgora.lnk" "$INSTDIR\Dalgora.exe"
+SectionEnd
+
+; Kullanıcı seçmedikçe başlangıç ayarına dokunulmaz.
+Section /o "Windows ile birlikte başlat" SecBaslangic
+  WriteRegStr HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "DalgaIsik" '"$INSTDIR\Dalgora.exe" --tepsi'
+SectionEnd
+
+!insertmacro MUI_FUNCTION_DESCRIPTION_BEGIN
+  !insertmacro MUI_DESCRIPTION_TEXT ${SecUygulama} "Uygulama dosyaları ve Başlat menüsü kısayolu."
+  !insertmacro MUI_DESCRIPTION_TEXT ${SecMasaustu} "Masaüstüne Dalgora simgesi ekler."
+  !insertmacro MUI_DESCRIPTION_TEXT ${SecBaslangic} "Oturum açtığınızda ışığı sistem tepsisinde başlatır. Sonradan Ayarlar'dan değiştirebilirsiniz."
+!insertmacro MUI_FUNCTION_DESCRIPTION_END
+
 Section "Uninstall"
-  !insertmacro ACIKMI
+  !insertmacro ACIKMI "Dalgora.exe"
   IfFileExists "$INSTDIR\ArkaPlanIzni\kayitli.txt" 0 +2
     nsExec::Exec 'powershell -NoProfile -Command "Get-AppxPackage AliKendir.DalgaIsik | Remove-AppxPackage"'
-  Delete "$INSTDIR\DalgaIsik.exe"
+  Delete "$INSTDIR\Dalgora.exe"
   Delete "$INSTDIR\README.md"
   Delete "$INSTDIR\AppxManifest.xml"
   Delete "$INSTDIR\Kaldir.exe"
   Delete "$INSTDIR\ArkaPlanIzni\*.*"
   RMDir "$INSTDIR\ArkaPlanIzni"
   RMDir "$INSTDIR"
-  Delete "$SMPROGRAMS\Dalga Işık.lnk"
+  Delete "$SMPROGRAMS\Dalgora.lnk"
+  Delete "$DESKTOP\Dalgora.lnk"
   DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "DalgaIsik"
   DeleteRegKey HKCU "${KALDIR}"
   MessageBox MB_YESNO|MB_ICONQUESTION|MB_DEFBUTTON2 "Kayıtlı profilleriniz ve ayarlarınız da silinsin mi?" /SD IDNO IDNO son

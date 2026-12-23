@@ -1,4 +1,4 @@
-﻿# Dalga Işık'ı, Windows Dinamik Aydınlatma'nın arka plan ışık denetimi listesine ekler.
+﻿# Dalgora'yı, Windows Dinamik Aydınlatma'nın arka plan ışık denetimi listesine ekler.
 # Yalnızca bu kullanıcı için kayıt yapar; sistem ayarlarını kendisi değiştirmez.
 # Geri almak için: .\IzinVer.ps1 -Kaldir
 param([switch]$Kaldir)
@@ -26,8 +26,8 @@ try {
     Copy-Item (Join-Path $PSScriptRoot 'AppxManifest.xml') $kok -Force
     Add-AppxPackage -Register (Join-Path $kok 'AppxManifest.xml')
     Set-Content $isaret 'Paket kimliği kayıtlı.' -Encoding UTF8
-    Write-Host 'Tamam. Açık olan Dalga Işık''tan çıkın ve Başlat menüsünden "Dalga Işık (arka plan izinli)" öğesini açın.' -ForegroundColor Green
-    Write-Host 'Ardından Ayarlar > Kişiselleştirme > Dinamik Aydınlatma > Arka plan ışık denetimi bölümünde Dalga Işık''ı en üste taşıyın.'
+    Write-Host 'Tamam. Açık olan Dalgora''dan çıkın ve Başlat menüsünden "Dalgora (arka plan izinli)" öğesini açın.' -ForegroundColor Green
+    Write-Host 'Ardından Ayarlar > Kişiselleştirme > Dinamik Aydınlatma > Arka plan ışık denetimi bölümünde Dalgora''yı en üste taşıyın.'
 } catch {
     Write-Host "Kayıt yapılamadı: $($_.Exception.Message)" -ForegroundColor Red
     exit 1

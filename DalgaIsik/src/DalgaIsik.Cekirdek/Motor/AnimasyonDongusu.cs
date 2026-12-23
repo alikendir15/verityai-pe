@@ -29,7 +29,7 @@ public sealed class AnimasyonDongusu : IDisposable
         _performans = performans;
         _ayarlar = ayarlar;
         _performans.Degisti += _zamanlayici.Uyandir;
-        _is = new Thread(Dongu) { IsBackground = true, Name = "Dalga Işık animasyon", Priority = ThreadPriority.BelowNormal };
+        _is = new Thread(Dongu) { IsBackground = true, Name = "Dalgora animasyon", Priority = ThreadPriority.BelowNormal };
     }
 
     public void Baslat() => _is.Start();

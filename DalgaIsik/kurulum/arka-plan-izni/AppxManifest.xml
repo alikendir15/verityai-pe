@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Dalga Işık'a Windows paket kimliği verir. Windows, arka planda klavye ışığı denetimini yalnızca kimliği olan uygulamalara tanır. -->
+<!-- Dalgora'ya Windows paket kimliği verir. Windows, arka planda klavye ışığı denetimini yalnızca kimliği olan uygulamalara tanır. -->
 <Package xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
          xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
          xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
@@ -8,7 +8,7 @@
          IgnorableNamespaces="uap uap3 desktop6 rescap">
   <Identity Name="AliKendir.DalgaIsik" Publisher="CN=Ali Kendir" Version="1.0.0.0" ProcessorArchitecture="x64"/>
   <Properties>
-    <DisplayName>Dalga Işık (arka plan izinli)</DisplayName>
+    <DisplayName>Dalgora (arka plan izinli)</DisplayName>
     <PublisherDisplayName>Ali Kendir</PublisherDisplayName>
     <Logo>ArkaPlanIzni\Logo150.png</Logo>
     <!-- Ayarlar ve profiller, normal kurulumla aynı yerde kalsın. -->
@@ -18,12 +18,12 @@
   <Dependencies><TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.22621.0" MaxVersionTested="10.0.26100.0"/></Dependencies>
   <Resources><Resource Language="tr-TR"/></Resources>
   <Applications>
-    <Application Id="DalgaIsik" Executable="DalgaIsik.exe" EntryPoint="Windows.FullTrustApplication">
-      <uap:VisualElements DisplayName="Dalga Işık (arka plan izinli)" Description="Klavye aydınlatma" BackgroundColor="transparent"
+    <Application Id="DalgaIsik" Executable="Dalgora.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="Dalgora (arka plan izinli)" Description="Klavye aydınlatma" BackgroundColor="transparent"
                           Square150x150Logo="ArkaPlanIzni\Logo150.png" Square44x44Logo="ArkaPlanIzni\Logo44.png"/>
       <Extensions>
         <uap3:Extension Category="windows.appExtension">
-          <uap3:AppExtension Name="com.microsoft.windows.lighting" Id="DalgaIsik" DisplayName="Dalga Işık" Description="Klavye aydınlatma" PublicFolder="ArkaPlanIzni"/>
+          <uap3:AppExtension Name="com.microsoft.windows.lighting" Id="DalgaIsik" DisplayName="Dalgora" Description="Klavye aydınlatma" PublicFolder="ArkaPlanIzni"/>
         </uap3:Extension>
       </Extensions>
     </Application>

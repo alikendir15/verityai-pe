@@ -38,7 +38,7 @@ public sealed class DonanimTespit(ISistemBilgisi sistem, IReadOnlyList<ICihazBul
             oneriler.Add("Klavyenizin ışığı, belgelenmiş ve güvenli bir arayüzle denetlenemiyor. Bütün efektler ekrandaki önizlemede çalışmaya devam eder.");
             oneriler.Add("Klavyeniz OpenRGB'nin desteklediği modeller arasındaysa OpenRGB'yi kurup SDK sunucusunu başlatın, ardından yeniden tarayın.");
             oneriler.Add("Windows 11'de Ayarlar › Kişiselleştirme › Dinamik Aydınlatma bölümünde klavyeniz görünüyorsa oradaki aydınlatmayı açın.");
-            oneriler.Add("Yalnızca Fn tuşuyla açılıp kapanan tek renk dizüstü ışıkları genellikle üreticinin kapalı yazılımıyla yönetilir. Dalga Işık, donanıma zarar verebilecek yöntemlerle bunları zorlamaz.");
+            oneriler.Add("Yalnızca Fn tuşuyla açılıp kapanan tek renk dizüstü ışıkları genellikle üreticinin kapalı yazılımıyla yönetilir. Dalgora, donanıma zarar verebilecek yöntemlerle bunları zorlamaz.");
         }
         return new DonanimRaporu(sistem.BilgisayarAdi,
             klavyeler.Select(k => $"{UreticiAdi(k.UreticiKimligi)} — {k.Ad}").Distinct().ToList(), sonuclar, oneriler);

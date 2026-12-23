@@ -73,8 +73,8 @@ public sealed class WindowsAydinlatmaCihazi : IAydinlatmaCihazi
     public TimeSpan EnAzAralik { get; }
 
     public string Not => ArkaPlandaCalisir
-        ? "Arka planda çalışması için Windows Ayarları › Kişiselleştirme › Dinamik Aydınlatma › Arka plan ışık denetimi listesinde Dalga Işık en üstte olmalıdır."
-        : "Windows bu yöntemde yalnızca Dalga Işık penceresi öndeyken denetim verir. Oyun sırasında kullanım için kurulum klasöründeki arka plan izni belgesine bakın.";
+        ? "Arka planda çalışması için Windows Ayarları › Kişiselleştirme › Dinamik Aydınlatma › Arka plan ışık denetimi listesinde Dalgora en üstte olmalıdır."
+        : "Windows bu yöntemde yalnızca Dalgora penceresi öndeyken denetim verir. Oyun sırasında kullanım için kurulum klasöründeki arka plan izni belgesine bakın.";
 
     public void Baslat()
     {

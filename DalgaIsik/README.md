@@ -1,12 +1,14 @@
-# Dalga Işık
+# Dalgora
 
 Windows 10/11 için Türkçe klavye aydınlatma yazılımı. 11 hareketli efekt, basılan tuştan çevreye yayılan ışık dalgaları, canlı Türkçe Q klavye önizlemesi ve profil sistemi içerir.
+
+Eski adı "Dalga Işık"tır; kaynak klasörleri ve ayar klasörü (`%APPDATA%\DalgaIsik`) uyumluluk için bu adı korur.
 
 Geliştirici: Ali Kendir · C# / .NET 8 / WPF
 
 ## Klavyem destekleniyor mu?
 
-Dalga Işık yalnızca belgelenmiş arayüzleri kullanır. EC, BIOS veya rastgele bellek adreslerine yazmaz, sürücü yüklemez.
+Dalgora yalnızca belgelenmiş arayüzleri kullanır. EC, BIOS veya rastgele bellek adreslerine yazmaz, sürücü yüklemez.
 
 | Yöntem | Hangi klavyeler | Oyun sırasında (arka planda) |
 |---|---|---|
@@ -32,7 +34,7 @@ Klavyenin yeteneğine göre:
 Windows, bir uygulama önde değilken klavye denetimini yalnızca paket kimliği olan uygulamalara verir. Kurulum klasöründeki `ArkaPlanIzni\IzinVer.ps1` bu kimliği kaydeder. Paket imzasız olduğundan Windows Geliştirici Modu gerekir; betik bunu kendisi açmaz. PowerShell'de:
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\Programs\DalgaIsik\ArkaPlanIzni\IzinVer.ps1"
+powershell -ExecutionPolicy Bypass -File "$env:LOCALAPPDATA\Programs\Dalgora\ArkaPlanIzni\IzinVer.ps1"
 ```
 
 Geri almak için sonuna `-Kaldir` ekleyin. OpenRGB ve Razer Chroma için bu adım gerekmez.
@@ -47,11 +49,11 @@ Komut satırından:
 ```powershell
 dotnet build
 dotnet test test/DalgaIsik.Testler
-dotnet publish src/DalgaIsik -p:PublishProfile=TekDosya      # dagitim\uygulama\DalgaIsik.exe
-makensis /INPUTCHARSET UTF8 kurulum\DalgaIsik.nsi            # dagitim\DalgaIsik-Kurulum-1.0.0.exe
+dotnet publish src/DalgaIsik -p:PublishProfile=TekDosya      # dagitim\uygulama\Dalgora.exe
+makensis /INPUTCHARSET UTF8 kurulum\DalgaIsik.nsi            # dagitim\Dalgora-Kurulum-1.1.0.exe
 ```
 
-`DalgaIsik.exe --sinama klasör` bütün ekranları açıp görüntülerini ve kaynak kullanımını klasöre yazan duman testidir.
+`Dalgora.exe --sinama klasör` bütün ekranları açıp görüntülerini ve kaynak kullanımını klasöre yazan duman testidir.
 
 ## Yapı
 

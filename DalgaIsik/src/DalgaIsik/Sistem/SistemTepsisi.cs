@@ -13,26 +13,26 @@ internal sealed class SistemTepsisi : IDisposable
     {
         _calistir = new Forms.ToolStripMenuItem("Işığı başlat", null, (_, _) => calistirDurdur());
         var menu = new Forms.ContextMenuStrip();
-        menu.Items.Add("Dalga Işık'ı aç", null, (_, _) => goster());
+        menu.Items.Add("Dalgora'yı aç", null, (_, _) => goster());
         menu.Items.Add(_calistir);
         menu.Items.Add(new Forms.ToolStripSeparator());
         menu.Items.Add("Çıkış", null, (_, _) => cik());
         _simge = new Forms.NotifyIcon
-        { Icon = new System.Drawing.Icon(simge), Text = "Dalga Işık", ContextMenuStrip = menu, Visible = true };
+        { Icon = new System.Drawing.Icon(simge), Text = "Dalgora", ContextMenuStrip = menu, Visible = true };
         _simge.DoubleClick += (_, _) => goster();
     }
 
     public void DurumuGoster(bool calisiyor)
     {
         _calistir.Text = calisiyor ? "Işığı durdur" : "Işığı başlat";
-        _simge.Text = calisiyor ? "Dalga Işık – çalışıyor" : "Dalga Işık – durduruldu";
+        _simge.Text = calisiyor ? "Dalgora – çalışıyor" : "Dalgora – durduruldu";
     }
 
     public void ArkaPlanBilgisi()
     {
         if (_bilgiVerildi) return;
         _bilgiVerildi = true;
-        _simge.ShowBalloonTip(3000, "Dalga Işık", "Arka planda çalışmayı sürdürüyor. Açmak için simgeye çift tıklayın.", Forms.ToolTipIcon.None);
+        _simge.ShowBalloonTip(3000, "Dalgora", "Arka planda çalışmayı sürdürüyor. Açmak için simgeye çift tıklayın.", Forms.ToolTipIcon.None);
     }
 
     public void Dispose()
