@@ -36,12 +36,6 @@ jobs:
           $o.WaitForExit(120000) | Out-Null
           Get-Content sinama/*/sonuc.txt -Encoding utf8
           foreach ($x in @($p) + $o) { if (-not $x.HasExited -or $x.ExitCode -ne 0) { throw 'Duman testi başarısız.' } }
-      - name: GECICI goruntu
-        run: |
-          Add-Type -AssemblyName System.Drawing
-          foreach ($f in 'efekt/efekt-08','dalga/dalga-1') {
-            $b = [Drawing.Bitmap]::new((Resolve-Path "sinama/$f.png").Path); $m = [IO.MemoryStream]::new(); $b.Save($m, [Drawing.Imaging.ImageFormat]::Jpeg)
-            "BAS64 $f"; [Convert]::ToBase64String($m.ToArray()) -replace '(.{4000})', "`$1`n"; 'SON64' }
       - name: Kurulum paketi
         run: |
           if (-not (Test-Path 'C:\Program Files (x86)\NSIS\makensis.exe')) { choco install nsis -y --no-progress }
