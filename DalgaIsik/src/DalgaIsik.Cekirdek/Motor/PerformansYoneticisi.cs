@@ -12,6 +12,9 @@ public sealed class PerformansYoneticisi
 
     public const int ArkaPlanHizi = 30;
 
+    /// <summary>Ekran kartı hızlandırması yoksa (sanal makine, uzak masaüstü) önizleme işlemciyle çizilir; hız sınırlanır.</summary>
+    public bool YazilimlaCizim { get; init; }
+
     public event Action? Degisti;
 
     public bool OnizlemeGorunur { get => _onizlemeGorunur; set { if (_onizlemeGorunur != value) { _onizlemeGorunur = value; Degisti?.Invoke(); } } }
@@ -21,7 +24,7 @@ public sealed class PerformansYoneticisi
 
     /// <summary>Saniyedeki kare sayısı; 0 ise döngü tamamen uyur.</summary>
     public int HedefKareHizi =>
-        _onizlemeGorunur && _pencereEtkin ? _onizlemeHizi
+        _onizlemeGorunur && _pencereEtkin && !YazilimlaCizim ? _onizlemeHizi
         : _onizlemeGorunur || _donanimEtkin ? Math.Min(ArkaPlanHizi, _onizlemeHizi)
         : 0;
 }

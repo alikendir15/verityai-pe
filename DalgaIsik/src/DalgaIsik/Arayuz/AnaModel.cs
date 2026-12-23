@@ -40,7 +40,7 @@ public sealed class AnaModel : INotifyPropertyChanged, IDisposable
 
     public event PropertyChangedEventHandler? PropertyChanged;
 
-    public PerformansYoneticisi Performans { get; } = new();
+    public PerformansYoneticisi Performans { get; } = new() { YazilimlaCizim = System.Windows.Media.RenderCapability.Tier >> 16 == 0 };
     public AnimasyonDongusu Dongu { get; }
 
     /// <summary>Kullanıcıya gösterilecek ileti (başlık, metin).</summary>

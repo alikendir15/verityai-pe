@@ -73,7 +73,7 @@ internal static class Sinama
                 await Olc("Görünür animasyon");
                 pencere.Close(); // tepside çalışma açıkken yalnızca gizlenir
                 await Task.Delay(500);
-                await Olc("Tepside, klavyesiz");
+                for (int i = 1; i <= 3; i++) await Olc($"Tepside, klavyesiz ({i})");
 
                 // Pencere gizliyken gerçek bir giriş olayı üretilir (tek başına etkisiz olan sol Shift).
                 int solShift = KlavyeDuzeni.AddanBul("Left Shift");
@@ -89,12 +89,17 @@ internal static class Sinama
                 using var p = Process.GetCurrentProcess();
                 TimeSpan once = p.TotalProcessorTime;
                 int kare = pencere.CizilenKare;
+                Dictionary<int, TimeSpan> isler = IsParcaciklari(p);
                 var sure = Stopwatch.StartNew();
                 await Task.Delay(4000);
                 p.Refresh();
                 double s = sure.Elapsed.TotalSeconds;
                 gunluk.AppendLine($"{ad}: işlemci %{(p.TotalProcessorTime - once).TotalSeconds / s / Environment.ProcessorCount * 100:0.00}, "
                     + $"{(pencere.CizilenKare - kare) / s:0.0} kare/sn, bellek {p.PrivateMemorySize64 / 1048576} MB");
+                // İşlemciyi en çok kullanan iş parçacıkları
+                foreach ((int no, TimeSpan son) in IsParcaciklari(p).OrderByDescending(x => x.Value - isler.GetValueOrDefault(x.Key)).Take(4))
+                    if ((son - isler.GetValueOrDefault(no)).TotalMilliseconds is > 40 and var ms)
+                        gunluk.AppendLine($"    {Yerel.IsParcacigiAdi((uint)no)}: {ms:0} ms");
             }
 
             pencere.Kapat();
@@ -103,6 +108,15 @@ internal static class Sinama
         catch (Exception h) { gunluk.AppendLine("HATA: " + h); }
         await File.WriteAllTextAsync(Path.Combine(klasor, "sonuc.txt"), gunluk.ToString());
         uygulama.Shutdown(kod);
+    }
+
+    private static Dictionary<int, TimeSpan> IsParcaciklari(Process p)
+    {
+        var sonuc = new Dictionary<int, TimeSpan>();
+        foreach (ProcessThread t in p.Threads)
+            try { sonuc[t.Id] = t.TotalProcessorTime; }
+            catch (Exception h) when (h is InvalidOperationException or System.ComponentModel.Win32Exception) { } // o sırada kapandı
+        return sonuc;
     }
 
     private static void Kaydet(Window p, string yol)

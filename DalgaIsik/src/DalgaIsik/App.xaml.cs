@@ -25,6 +25,7 @@ public partial class App : Application
         int sinama = Array.IndexOf(e.Args, "--sinama");
         if (sinama >= 0 && sinama + 1 < e.Args.Length)
         {
+            Thread.CurrentThread.Name = "arayüz";
             _ = Sinama.CalistirAsync(this, Path.GetFullPath(e.Args[sinama + 1]), e.Args.ElementAtOrDefault(sinama + 2));
             return;
         }

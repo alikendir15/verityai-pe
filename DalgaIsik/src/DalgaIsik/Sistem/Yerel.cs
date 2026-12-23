@@ -78,6 +78,31 @@ internal static partial class Yerel
     [LibraryImport("kernel32.dll")]
     public static unsafe partial int GetCurrentPackageFullName(ref uint boy, char* ad);
 
+    [LibraryImport("kernel32.dll")]
+    private static partial nint OpenThread(uint erisim, [MarshalAs(UnmanagedType.Bool)] bool devral, uint no);
+
+    [LibraryImport("kernel32.dll")]
+    private static partial int GetThreadDescription(nint is_, out nint ad);
+
+    [LibraryImport("kernel32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool CloseHandle(nint tutamac);
+
+    [LibraryImport("kernel32.dll")]
+    private static partial nint LocalFree(nint bellek);
+
+    /// <summary>Yalnızca duman testinde kullanılır.</summary>
+    public static string IsParcacigiAdi(uint no)
+    {
+        const uint sinirliBilgi = 0x0800;
+        nint t = OpenThread(sinirliBilgi, false, no);
+        if (t == 0) return $"#{no}";
+        string? ad = null;
+        if (GetThreadDescription(t, out nint p) >= 0) { ad = Marshal.PtrToStringUni(p); LocalFree(p); }
+        CloseHandle(t);
+        return string.IsNullOrEmpty(ad) ? $"adsız #{no}" : ad;
+    }
+
     /// <summary>Uygulama, Windows'a kayıtlı bir paket kimliğiyle mi çalışıyor?</summary>
     public static unsafe bool PaketKimligiVar()
     {
