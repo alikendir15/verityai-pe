@@ -54,11 +54,27 @@ jobs:
           # Tuşa gerçekten basılır. Gezgin'in çalışmadığı oturumda sonuç alınamayacağı için yalnızca bildirilir.
           "Gezgin açık: $([bool](Get-Process explorer -ErrorAction SilentlyContinue))"
           Add-Type -Name K -Namespace W -MemberDefinition '[DllImport("user32.dll")] public static extern void keybd_event(byte v, byte s, uint f, UIntPtr e);'
-          foreach ($v in 0x11, 0x12, 0x44) { [W.K]::keybd_event($v, 0, 0, [UIntPtr]::Zero) }
-          foreach ($v in 0x44, 0x12, 0x11) { [W.K]::keybd_event($v, 0, 2, [UIntPtr]::Zero) }
-          for ($i = 0; $i -lt 20 -and -not ($a = Get-Process Dalgora -ErrorAction SilentlyContinue); $i++) { Start-Sleep 1 }
+          function Bas {
+            foreach ($v in 0x11, 0x12, 0x44) { [W.K]::keybd_event($v, 0, 0, [UIntPtr]::Zero) }
+            foreach ($v in 0x44, 0x12, 0x11) { [W.K]::keybd_event($v, 0, 2, [UIntPtr]::Zero) }
+          }
+          Bas
+          for ($i = 0; $i -lt 20 -and -not (Get-Process Dalgora -ErrorAction SilentlyContinue); $i++) { Start-Sleep 1 }
+          $a = Get-Process Dalgora -ErrorAction SilentlyContinue
           "Ctrl+Alt+D ile açılış: $(if ($a) { "çalıştı ($i sn)" } else { 'bu oturumda görülmedi' })"
-          if ($a) { Start-Sleep 5; $a | Stop-Process -Force; $a | Wait-Process -ErrorAction SilentlyContinue }
+          if ($a) {
+            Start-Sleep 6; Bas; Start-Sleep 8
+            $n = @(Get-Process Dalgora -ErrorAction SilentlyContinue).Count
+            "Açıkken yeniden basınca çalışan kopya: $n"
+            if ($n -ne 1) { throw 'Uygulama açıkken kısayol tek kopya bırakmalıydı.' }
+            Get-Process Dalgora | Stop-Process -Force
+            # Zorla kapatılan sürecin dosyası hemen serbest kalmayabilir; kaldırıcı açık dosyada bilerek durur.
+            $t = [Diagnostics.Stopwatch]::StartNew(); $bos = $false
+            while (-not $bos -and $t.Elapsed.TotalSeconds -lt 30) {
+              try { [IO.File]::Open("$hedef\Dalgora.exe", 'Open', 'ReadWrite', 'None').Dispose(); $bos = $true } catch { Start-Sleep -Milliseconds 200 }
+            }
+            "Dosya serbest: $bos, $($t.ElapsedMilliseconds) ms; çalışan: $(@(Get-Process Dalgora -ErrorAction SilentlyContinue).Count)"
+          }
           Start-Process "$hedef\Kaldir.exe" "/S _?=$hedef" -Wait
           if (Test-Path "$hedef\Dalgora.exe") { throw 'Kaldırma dosyayı silmedi.' }
       - uses: actions/upload-artifact@v4
