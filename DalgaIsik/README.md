@@ -25,7 +25,7 @@ Klavyenin yeteneğine göre:
 
 ## Sınama durumu
 
-**Gerçek bir ışıklı klavyeyle henüz sınanmadı.** OpenRGB ve Razer Chroma bağlantıları, bu protokolleri canlandıran sahte sunucularla sınandı. Windows Dinamik Aydınlatma kodu derlenir ancak uyumlu klavyeyle çalıştırılmadı. Arka plan izni paketi de denenmedi. Efekt motoru, profil sistemi ve donanım hata yönetimi otomatik testlidir.
+**Gerçek bir ışıklı klavyeyle henüz sınanmadı.** OpenRGB ve Razer Chroma bağlantıları, bu protokolleri canlandıran sahte sunucularla sınandı. Windows Dinamik Aydınlatma kodu derlenir ancak uyumlu klavyeyle çalıştırılmadı. Arka plan izni paketi de denenmedi. Efekt motoru, profil sistemi ve donanım hata yönetimi otomatik testlidir. Uygulamanın açılışı, ekranları, arka planda tuş algılama, kurulum ve kaldırma her gönderimde GitHub Actions üzerinde gerçek Windows'ta sınanır (klavye donanımı olmadan).
 
 ## Arka plan izni (Windows Dinamik Aydınlatma)
 

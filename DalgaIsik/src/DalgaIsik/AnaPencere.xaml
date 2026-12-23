@@ -72,12 +72,13 @@
           <!-- ANA EKRAN -->
           <ScrollViewer Visibility="{Binding Sayfa, Converter={StaticResource SayfaMi}, ConverterParameter=Ana}">
             <Grid Margin="0,0,6,0">
-              <Grid.ColumnDefinitions><ColumnDefinition Width="1.75*"/><ColumnDefinition Width="12"/><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <Grid.ColumnDefinitions><ColumnDefinition Width="2*"/><ColumnDefinition Width="12"/><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition/></Grid.ColumnDefinitions>
+              <StackPanel>
               <Border Style="{StaticResource Kart}" Padding="16,16,10,10">
                 <StackPanel>
                   <TextBlock Style="{StaticResource PanelBasligi}" Text="Işık efekti"/>
                   <ListBox ItemsSource="{Binding Efektler}" SelectedItem="{Binding SeciliEfekt}">
-                    <ListBox.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="3"/></ItemsPanelTemplate></ListBox.ItemsPanel>
+                    <ListBox.ItemsPanel><ItemsPanelTemplate><a:UyarlanirIzgara EnAzEn="148"/></ItemsPanelTemplate></ListBox.ItemsPanel>
                     <ListBox.ItemContainerStyle><Style TargetType="ListBoxItem" BasedOn="{StaticResource {x:Type ListBoxItem}}"><Setter Property="AutomationProperties.Name" Value="{Binding Tanim.Ad}"/><Setter Property="ToolTip" Value="{Binding Tanim.Aciklama}"/></Style></ListBox.ItemContainerStyle>
                     <ListBox.ItemTemplate><DataTemplate>
                       <StackPanel>
@@ -89,6 +90,15 @@
                   </ListBox>
                 </StackPanel>
               </Border>
+                <Border Style="{StaticResource Kart}" Margin="0,12,0,0" Padding="16,16,10,10">
+                  <StackPanel>
+                    <DockPanel Margin="0,0,6,10"><Button DockPanel.Dock="Right" Content="Yönet" Padding="10,3" FontSize="12" Click="ProfillereGit"/><TextBlock Style="{StaticResource PanelBasligi}" Margin="0" VerticalAlignment="Center" Text="Profil"/></DockPanel>
+                    <ListBox ItemsSource="{Binding Profiller}" SelectedItem="{Binding SeciliProfil}" ItemTemplate="{StaticResource AdSablonu}">
+                      <ListBox.ItemsPanel><ItemsPanelTemplate><a:UyarlanirIzgara EnAzEn="140"/></ItemsPanelTemplate></ListBox.ItemsPanel>
+                    </ListBox>
+                  </StackPanel>
+                </Border>
+              </StackPanel>
 
               <StackPanel Grid.Column="2">
                 <Border Style="{StaticResource Kart}">
@@ -97,15 +107,7 @@
                     <a:AyarKaydirici Etiket="Parlaklık" EnAz="0" Deger="{Binding Parlaklik}"/>
                     <a:AyarKaydirici Etiket="Animasyon hızı" Deger="{Binding AnimasyonHizi}"/>
                     <a:AyarKaydirici Etiket="Efekt genişliği" Deger="{Binding EfektGenisligi}"/>
-                    <CheckBox Content="Tuşa basınca dalga yay" IsChecked="{Binding TusTepkisi}" Margin="0,2,0,0"/>
-                  </StackPanel>
-                </Border>
-                <Border Style="{StaticResource Kart}" Margin="0,12,0,0" Padding="16,16,10,10">
-                  <StackPanel>
-                    <DockPanel Margin="0,0,6,10"><Button DockPanel.Dock="Right" Content="Yönet" Padding="10,3" FontSize="12" Click="ProfillereGit"/><TextBlock Style="{StaticResource PanelBasligi}" Margin="0" VerticalAlignment="Center" Text="Profil"/></DockPanel>
-                    <ListBox ItemsSource="{Binding Profiller}" SelectedItem="{Binding SeciliProfil}" ItemTemplate="{StaticResource AdSablonu}">
-                      <ListBox.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="2"/></ItemsPanelTemplate></ListBox.ItemsPanel>
-                    </ListBox>
+                    <CheckBox Content="Tuş dalgası" IsChecked="{Binding TusTepkisi}" Margin="0,2,0,0"/>
                   </StackPanel>
                 </Border>
               </StackPanel>
@@ -130,9 +132,9 @@
               <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition Width="1.35*"/><ColumnDefinition Width="12"/><ColumnDefinition/></Grid.ColumnDefinitions>
               <Border Style="{StaticResource Kart}" Padding="16,16,10,10" VerticalAlignment="Top">
                 <StackPanel>
-                  <CheckBox IsChecked="{Binding TusTepkisi}" Margin="0,0,6,12"><TextBlock Text="Tuşa basınca dalga yay" FontWeight="SemiBold" FontSize="14"/></CheckBox>
+                  <CheckBox IsChecked="{Binding TusTepkisi}" Margin="0,0,6,12"><TextBlock Text="Tuş dalgası" FontWeight="SemiBold" FontSize="14"/></CheckBox>
                   <ListBox ItemsSource="{Binding Dalgalar}" SelectedItem="{Binding SeciliDalga}" ItemTemplate="{StaticResource AdSablonu}" IsEnabled="{Binding TusTepkisi}">
-                    <ListBox.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="2"/></ItemsPanelTemplate></ListBox.ItemsPanel>
+                    <ListBox.ItemsPanel><ItemsPanelTemplate><a:UyarlanirIzgara EnAzEn="124" EnCokSutun="2"/></ItemsPanelTemplate></ListBox.ItemsPanel>
                   </ListBox>
                   <TextBlock Style="{StaticResource Soluk}" Text="{Binding TusDalgasiDurumu}" Margin="0,6,6,6"/>
                 </StackPanel>
@@ -140,14 +142,14 @@
               <Border Grid.Column="2" Style="{StaticResource Kart}" IsEnabled="{Binding TusTepkisi}" VerticalAlignment="Top">
                 <StackPanel>
                   <TextBlock Style="{StaticResource PanelBasligi}" Text="Dalga ayarları"/>
-                  <UniformGrid Columns="2" Margin="0,0,-18,0">
+                  <a:UyarlanirIzgara EnAzEn="180" EnCokSutun="2" Margin="0,0,-18,0">
                     <a:AyarKaydirici Margin="0,0,18,0" Etiket="Dalga hızı" Deger="{Binding DalgaHizi}"/>
                     <a:AyarKaydirici Margin="0,0,18,0" Etiket="Dalga genişliği" Deger="{Binding DalgaGenisligi}"/>
                     <a:AyarKaydirici Margin="0,0,18,0" Etiket="Işık parlaklığı" EnAz="0" Deger="{Binding DalgaParlakligi}"/>
                     <a:AyarKaydirici Margin="0,0,18,0" Etiket="Sönme süresi" Birim="sn" EnAz="0.05" EnCok="3" Adim="0.05" Deger="{Binding SonmeSuresi}"/>
                     <a:AyarKaydirici Margin="0,0,18,0" Etiket="Yayılma yoğunluğu" Deger="{Binding YayilmaYogunlugu}"/>
-                    <a:AyarKaydirici Margin="0,0,18,0" Etiket="Aynı anda en çok dalga" Birim="" EnCok="32" Deger="{Binding EnCokDalga}"/>
-                  </UniformGrid>
+                    <a:AyarKaydirici Margin="0,0,18,0" Etiket="En çok dalga sayısı" Birim="" EnCok="32" Deger="{Binding EnCokDalga}"/>
+                  </a:UyarlanirIzgara>
                 </StackPanel>
               </Border>
               <Border Grid.Column="4" Style="{StaticResource Kart}" VerticalAlignment="Top">
