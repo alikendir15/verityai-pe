@@ -11,7 +11,7 @@ using DalgaIsik.Sistem;
 namespace DalgaIsik;
 
 /// <summary>
-/// "--sinama klasör [efekt|dalga|sayfa|olcum]" ile çalışan duman testi: sayfaları açar, görüntülerini ve kaynak
+/// "--sinama klasör [efekt|dalga|sayfa|acilis|olcum]" ile çalışan duman testi: sayfaları açar, görüntülerini ve kaynak
 /// kullanımını kaydeder. Bölüm verilmezse tümü çalışır; bölümler ayrı süreçlerde eşzamanlı çalıştırılabilir.
 /// Kullanıcının ayarlarına dokunmaz. Gerçek klavye testi değildir.
 /// </summary>
@@ -62,6 +62,26 @@ internal static class Sinama
                 model.Sayfa = s;
                 await Task.Delay(600);
                 Kaydet(pencere, Path.Combine(klasor, $"sayfa-{s}.png"));
+            }
+
+            if (Var("acilis"))
+            {
+                // Tepsiden gerçek açılış: animasyon başlamalı ve kendiliğinden kapanmalı.
+                pencere.Acilis.Zorla = true;
+                pencere.Hide();
+                pencere.OneGetir();
+                var sure = Stopwatch.StartNew();
+                if (!pencere.Acilis.IsVisible) gunluk.AppendLine("HATA: Açılış animasyonu başlamadı.");
+                while (pencere.Acilis.IsVisible && sure.ElapsedMilliseconds < 15000) await Task.Delay(20);
+                gunluk.AppendLine(pencere.Acilis.IsVisible ? "HATA: Açılış animasyonu kapanmadı." : $"Açılış animasyonu: {sure.ElapsedMilliseconds} ms sürdü");
+
+                foreach (int an in new[] { 250, 600, 900, 1350 })
+                {
+                    pencere.Acilis.Dondur(an);
+                    await Task.Delay(150);
+                    if (!pencere.Acilis.IsVisible) gunluk.AppendLine($"HATA: Açılış karesi {an} alınamadı.");
+                    Kaydet(pencere, Path.Combine(klasor, $"acilis-{an:0000}.png"));
+                }
             }
 
             if (Var("olcum"))

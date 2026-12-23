@@ -65,13 +65,18 @@ public partial class AnaPencere : Window
     public void Baslat(bool tepside)
     {
         _model.Baslat();
-        if (!tepside) Show();
+        if (!tepside)
+        {
+            Acilis.Oynat();
+            Show();
+        }
         GorunurlukGuncelle();
         if (!tepside && _model.BaslangicUyarisi is { } u) IletiPenceresi.Bilgi(this, "Ayarlar onarıldı", u);
     }
 
     public void OneGetir()
     {
+        if (!IsVisible) Acilis.Oynat();
         Show();
         if (WindowState == WindowState.Minimized) WindowState = WindowState.Normal;
         Activate();

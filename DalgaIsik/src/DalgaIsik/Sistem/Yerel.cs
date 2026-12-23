@@ -33,6 +33,13 @@ internal static partial class Yerel
     public static partial bool RegisterRawInputDevices(in HamCihaz cihaz, uint sayi, uint boy);
 
     [LibraryImport("user32.dll")]
+    [return: MarshalAs(UnmanagedType.Bool)]
+    private static partial bool AllowSetForegroundWindow(uint surec);
+
+    /// <summary>Çağıran sürecin öne geçme hakkını bir sonraki isteyen pencereye tanır (ASFW_ANY).</summary>
+    public static void OneGecmeIzniVer() => AllowSetForegroundWindow(uint.MaxValue);
+
+    [LibraryImport("user32.dll")]
     public static partial uint GetRawInputData(nint girdi, uint komut, ref HamKlavyeGirdisi veri, ref uint boy, uint baslikBoyu);
 
     [LibraryImport("user32.dll")]

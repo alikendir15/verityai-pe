@@ -6,6 +6,8 @@ Eski adı "Dalga Işık"tır; kaynak klasörleri ve ayar klasörü (`%APPDATA%\D
 
 Geliştirici: Ali Kendir · C# / .NET 8 / WPF
 
+Kurulumdan sonra **Ctrl + Alt + D** uygulamayı açar; tepsideyse penceresini öne getirir. Tuşu değiştirmek için Başlat menüsündeki Dalgora kısayolunun özelliklerini kullanın.
+
 ## Klavyem destekleniyor mu?
 
 Dalgora yalnızca belgelenmiş arayüzleri kullanır. EC, BIOS veya rastgele bellek adreslerine yazmaz, sürücü yüklemez.
@@ -27,7 +29,7 @@ Klavyenin yeteneğine göre:
 
 ## Sınama durumu
 
-**Gerçek bir ışıklı klavyeyle henüz sınanmadı.** OpenRGB ve Razer Chroma bağlantıları, bu protokolleri canlandıran sahte sunucularla sınandı. Windows Dinamik Aydınlatma kodu derlenir ancak uyumlu klavyeyle çalıştırılmadı. Arka plan izni paketi de denenmedi. Efekt motoru, profil sistemi ve donanım hata yönetimi otomatik testlidir. Uygulamanın açılışı, ekranları, arka planda tuş algılama, kurulum ve kaldırma her gönderimde GitHub Actions üzerinde gerçek Windows'ta sınanır (klavye donanımı olmadan).
+**Gerçek bir ışıklı klavyeyle henüz sınanmadı.** OpenRGB ve Razer Chroma bağlantıları, bu protokolleri canlandıran sahte sunucularla sınandı. Windows Dinamik Aydınlatma kodu derlenir ancak uyumlu klavyeyle çalıştırılmadı. Arka plan izni paketi de denenmedi. Efekt motoru, profil sistemi ve donanım hata yönetimi otomatik testlidir. Uygulamanın açılışı, ekranları, arka planda tuş algılama, açılış animasyonu, kısayol tuşu ataması, kurulum ve kaldırma her gönderimde GitHub Actions üzerinde gerçek Windows'ta sınanır (klavye donanımı olmadan).
 
 ## Arka plan izni (Windows Dinamik Aydınlatma)
 
@@ -50,7 +52,7 @@ Komut satırından:
 dotnet build
 dotnet test test/DalgaIsik.Testler
 dotnet publish src/DalgaIsik -p:PublishProfile=TekDosya      # dagitim\uygulama\Dalgora.exe
-makensis /INPUTCHARSET UTF8 kurulum\DalgaIsik.nsi            # dagitim\Dalgora-Kurulum-1.1.0.exe
+makensis /INPUTCHARSET UTF8 kurulum\DalgaIsik.nsi            # dagitim\Dalgora-Kurulum-1.2.0.exe
 ```
 
 `Dalgora.exe --sinama klasör` bütün ekranları açıp görüntülerini ve kaynak kullanımını klasöre yazan duman testidir.

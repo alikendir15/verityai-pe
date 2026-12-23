@@ -295,7 +295,7 @@
               <StackPanel>
                 <Image Source="Varliklar/Logo.png" Width="96" Height="96" RenderOptions.BitmapScalingMode="HighQuality"/>
                 <TextBlock Text="Dalgora" FontSize="30" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,16,0,2"/>
-                <TextBlock Text="Sürüm 1.1.0" Style="{StaticResource Soluk}" HorizontalAlignment="Center"/>
+                <TextBlock Text="Sürüm 1.2.0" Style="{StaticResource Soluk}" HorizontalAlignment="Center"/>
                 <Border Height="2" Width="120" CornerRadius="1" Background="{StaticResource VurguGecis}" Margin="0,22"/>
                 <Grid HorizontalAlignment="Center">
                   <Grid.ColumnDefinitions><ColumnDefinition Width="130"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
@@ -310,5 +310,7 @@
         </Grid>
       </Grid>
     </DockPanel>
+
+    <a:AcilisAnimasyonu x:Name="Acilis" Grid.ColumnSpan="2"/>
   </Grid>
 </Window>

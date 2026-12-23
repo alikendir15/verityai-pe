@@ -3,7 +3,7 @@ Unicode true
 !include MUI2.nsh
 !include FileFunc.nsh
 
-!define SURUM "1.1.0"
+!define SURUM "1.2.0"
 !define KALDIR "Software\Microsoft\Windows\CurrentVersion\Uninstall\DalgaIsik"
 
 Name "Dalgora"
@@ -34,7 +34,7 @@ VIAddVersionKey "LegalCopyright" "© 2026 Ali Kendir"
 !define MUI_WELCOMEPAGE_TEXT "Bu sihirbaz Dalgora'yı bilgisayarınıza kuracak.$\r$\n$\r$\nKurulum bir dakikadan kısa sürer ve yönetici izni gerektirmez.$\r$\n$\r$\nDevam etmek için İleri'ye tıklayın."
 !define MUI_COMPONENTSPAGE_SMALLDESC
 !define MUI_FINISHPAGE_TITLE "Kurulum tamamlandı"
-!define MUI_FINISHPAGE_TEXT "Dalgora kullanıma hazır."
+!define MUI_FINISHPAGE_TEXT "Dalgora kullanıma hazır.$\r$\n$\r$\nİstediğiniz an Ctrl + Alt + D tuşlarıyla açabilirsiniz."
 !define MUI_FINISHPAGE_RUN_TEXT "Dalgora'yı şimdi aç"
 !define MUI_FINISHPAGE_RUN "$INSTDIR\Dalgora.exe"
 !insertmacro MUI_PAGE_WELCOME
@@ -80,7 +80,8 @@ Section "Dalgora (gerekli)" SecUygulama
   File /r "arka-plan-izni\*.*"
   SetOutPath "$INSTDIR"
   WriteUninstaller "$INSTDIR\Kaldir.exe"
-  CreateShortCut "$SMPROGRAMS\Dalgora.lnk" "$INSTDIR\Dalgora.exe"
+  ; Kısayol tuşunu Windows'un kendisi dinler; uygulama kapalıyken de çalışır.
+  CreateShortCut "$SMPROGRAMS\Dalgora.lnk" "$INSTDIR\Dalgora.exe" "" "" 0 SW_SHOWNORMAL CONTROL|ALT|D "Klavye aydınlatma"
   WriteRegStr HKCU "${KALDIR}" "DisplayName" "Dalgora"
   WriteRegStr HKCU "${KALDIR}" "DisplayVersion" "${SURUM}"
   WriteRegStr HKCU "${KALDIR}" "Publisher" "Ali Kendir"
@@ -103,7 +104,7 @@ Section /o "Windows ile birlikte başlat" SecBaslangic
 SectionEnd
 
 !insertmacro MUI_FUNCTION_DESCRIPTION_BEGIN
-  !insertmacro MUI_DESCRIPTION_TEXT ${SecUygulama} "Uygulama dosyaları ve Başlat menüsü kısayolu."
+  !insertmacro MUI_DESCRIPTION_TEXT ${SecUygulama} "Uygulama dosyaları ve Başlat menüsü kısayolu. Ctrl + Alt + D ile açılır."
   !insertmacro MUI_DESCRIPTION_TEXT ${SecMasaustu} "Masaüstüne Dalgora simgesi ekler."
   !insertmacro MUI_DESCRIPTION_TEXT ${SecBaslangic} "Oturum açtığınızda ışığı sistem tepsisinde başlatır. Sonradan Ayarlar'dan değiştirebilirsiniz."
 !insertmacro MUI_FUNCTION_DESCRIPTION_END

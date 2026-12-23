@@ -5,6 +5,7 @@ using System.Windows.Interop;
 using System.Windows.Threading;
 using DalgaIsik.Arayuz;
 using DalgaIsik.Cekirdek.Depolama;
+using DalgaIsik.Sistem;
 
 namespace DalgaIsik;
 
@@ -36,6 +37,7 @@ public partial class App : Application
         try { ilk = _tekOrnek.WaitOne(0); } catch (AbandonedMutexException) { ilk = true; }
         if (!ilk)
         {
+            Yerel.OneGecmeIzniVer(); // Kısayol tuşuyla başlatılan bu süreç, öne geçme hakkını açık olana devreder.
             _goster.Set(); // Açık olan pencere öne gelir.
             Shutdown();
             return;

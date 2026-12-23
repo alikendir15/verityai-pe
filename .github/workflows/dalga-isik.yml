@@ -28,7 +28,7 @@ jobs:
         run: dotnet publish src/DalgaIsik -p:PublishProfile=TekDosya
       - name: Duman testi (gerçek Windows; klavye donanımı yok)
         run: |
-          $p = 'efekt','dalga','sayfa' | ForEach-Object {
+          $p = 'efekt','dalga','sayfa','acilis' | ForEach-Object {
             Start-Process dagitim/uygulama/Dalgora.exe "--sinama sinama/$_ $_" -PassThru }
           $p | ForEach-Object { $_.WaitForExit(120000) | Out-Null }
           # Kaynak ölçümü, diğer süreçlerden etkilenmesin diye tek başına yapılır.
@@ -47,6 +47,18 @@ jobs:
           $hedef = "$env:LOCALAPPDATA\Programs\Dalgora"
           Start-Process $k '/S' -Wait
           if (-not (Test-Path "$hedef\Dalgora.exe")) { throw 'Kurulum dosyayı yerleştirmedi.' }
+          $lnk = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Dalgora.lnk"
+          $tus = (New-Object -ComObject WScript.Shell).CreateShortcut($lnk).Hotkey
+          "Kısayol tuşu: $tus"
+          if ($tus -notmatch 'Ctrl' -or $tus -notmatch 'Alt' -or $tus -notmatch '\+D$') { throw 'Kısayol tuşu atanmadı.' }
+          # Tuşa gerçekten basılır. Gezgin'in çalışmadığı oturumda sonuç alınamayacağı için yalnızca bildirilir.
+          "Gezgin açık: $([bool](Get-Process explorer -ErrorAction SilentlyContinue))"
+          Add-Type -Name K -Namespace W -MemberDefinition '[DllImport("user32.dll")] public static extern void keybd_event(byte v, byte s, uint f, UIntPtr e);'
+          foreach ($v in 0x11, 0x12, 0x44) { [W.K]::keybd_event($v, 0, 0, [UIntPtr]::Zero) }
+          foreach ($v in 0x44, 0x12, 0x11) { [W.K]::keybd_event($v, 0, 2, [UIntPtr]::Zero) }
+          for ($i = 0; $i -lt 20 -and -not ($a = Get-Process Dalgora -ErrorAction SilentlyContinue); $i++) { Start-Sleep 1 }
+          "Ctrl+Alt+D ile açılış: $(if ($a) { "çalıştı ($i sn)" } else { 'bu oturumda görülmedi' })"
+          if ($a) { Start-Sleep 5; $a | Stop-Process -Force; $a | Wait-Process -ErrorAction SilentlyContinue }
           Start-Process "$hedef\Kaldir.exe" "/S _?=$hedef" -Wait
           if (Test-Path "$hedef\Dalgora.exe") { throw 'Kaldırma dosyayı silmedi.' }
       - uses: actions/upload-artifact@v4
